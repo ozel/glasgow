@@ -1,0 +1,50 @@
+# io-stress reference run
+# Date:     2026-11-28
+# Device:   Glasgow revC3, after suspected overvoltage event on ports A/B
+# Setup:    jumpers A0<->B0 ... A7<->B7, with ground wires adjacent to every I/O pin jumper
+# Command:  glasgow run io-stress --clock 48 --duration 30
+# Coverage: static drive/pull tests + PRBS15 at 6/12/24/48 Mbit/s, both directions,
+#           Vio = 1.8/2.7/3.3/5.0 V, 30 s per (Vio, rate, direction)
+# Result:   PASS, zero bit errors (~2.7e9 bits per pin per Vio per direction)
+#
+I: glasgow.hardware.device: generating bitstream ID c9e9f54d82f78569
+W: glasgow.hardware.assembly: port A is in use but its I/O bank is unpowered; specify a voltage with -V
+W: glasgow.hardware.assembly: port B is in use but its I/O bank is unpowered; specify a voltage with -V
+I: glasgow.cli: running handler for applet 'io-stress'
+I: glasgow.applet.internal.io_stress: Vio=1.8 V static drive + pulls: PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V     6 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V     6 Mbit/s B->A good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V    12 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V    12 Mbit/s B->A good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V    24 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V    24 Mbit/s B->A good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V    48 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=1.8 V    48 Mbit/s B->A good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V static drive + pulls: PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V     6 Mbit/s A->B good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V     6 Mbit/s B->A good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V    12 Mbit/s A->B good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V    12 Mbit/s B->A good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V    24 Mbit/s A->B good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V    24 Mbit/s B->A good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V    48 Mbit/s A->B good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=2.7 V    48 Mbit/s B->A good alignments:  1  1  1  1  1  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V static drive + pulls: PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V     6 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V     6 Mbit/s B->A good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V    12 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V    12 Mbit/s B->A good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V    24 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V    24 Mbit/s B->A good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V    48 Mbit/s A->B good alignments:  2  2  2  2  2  2  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=3.3 V    48 Mbit/s B->A good alignments:  2  2  2  2  2  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V static drive + pulls: PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V     6 Mbit/s A->B good alignments:  2  2  2  2  2  2  2  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V     6 Mbit/s B->A good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V    12 Mbit/s A->B good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V    12 Mbit/s B->A good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V    24 Mbit/s A->B good alignments:  2  2  2  2  2  2  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V    24 Mbit/s B->A good alignments:  2  2  2  2  2  2  1  2  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V    48 Mbit/s A->B good alignments:  2  1  2  1  2  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: Vio=5.0 V    48 Mbit/s B->A good alignments:  2  1  2  2  2  1  1  1  PASS
+I: glasgow.applet.internal.io_stress: io-stress: PASS
